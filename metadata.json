@@ -1,0 +1,6 @@
+{
+  "name": "تعاون — كراء عتاد البناء والحرفيين بالأغواط",
+  "description": "تطبيق تعاون لكراء عتاد البناء وطلب الحرفيين الموثوقين في ولاية الأغواط.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
