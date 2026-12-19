@@ -393,23 +393,20 @@ export default function App() {
       // Ignore storage errors
     }
   }, [orders]);
-  useEffect(() => {
+    useEffect(() => {
     if (orders.length > 0) {
-      const latest = orders[0];
+      const latest: any = orders[0];
       supabase.from('orders').upsert({
-        id: latest.id,
-        type: latest.type,
-        title: latest.title,
-        subtitle: latest.subtitle,
-        municipality: latest.municipality,
-        price_label: latest.priceLabel,
-        days: latest.days,
-        phone: latest.phone,
-        notes: latest.notes || '',
-        status: latest.status
+        id: String(latest.id || Date.now()),
+        title: String(latest.title || 'طلب جديد'),
+        municipality: String(latest.municipality || 'الأغواط'),
+        phone: String(latest.phone || ''),
+        status: String(latest.status || 'قيد المتابعة'),
+        raw_data: latest
       }).then();
     }
   }, [orders]);
+
 
   useEffect(() => {
     try {
