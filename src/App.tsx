@@ -493,6 +493,9 @@ export default function App() {
       };
       setOrders((prev) => [newOrder, ...prev]);
       setJustAddedOrderId(newId);
+          supabase.from('orders').insert({ id: newOrder.id, title: newOrder.title, municipality: newOrder.municipality, phone: newOrder.phone, status: newOrder.status, raw_data: newOrder }).then();
+  
+
     } else {
       const cr = selectedDetail.data;
       const newOrder: OrderItem = {
@@ -511,8 +514,11 @@ export default function App() {
       };
       setOrders((prev) => [newOrder, ...prev]);
       setJustAddedOrderId(newId);
-    }
-  };
+          supabase.from('orders').insert({ id: newOrder.id, title: newOrder.title, municipality: newOrder.municipality, phone: newOrder.phone, status: newOrder.status, raw_data: newOrder }).then();
+  }
+};
+
+    
 
   const handleQuickOrderSubmit = (e: React.FormEvent) => {
     e.preventDefault();
