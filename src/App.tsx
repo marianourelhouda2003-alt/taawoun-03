@@ -393,7 +393,8 @@ export default function App() {
       // Ignore storage errors
     }
   }, [orders]);
-    useEffect(() => {
+    
+  useEffect(() => {
     if (orders.length > 0) {
       const latest: any = orders[0];
       supabase.from('orders').upsert({
@@ -403,7 +404,9 @@ export default function App() {
         phone: String(latest.phone || ''),
         status: String(latest.status || 'قيد المتابعة'),
         raw_data: latest
-      }).then();
+      }).then(({ error }) => {
+        if (error) alert('خطأ قاعدة البيانات: ' + error.message);
+      });
     }
   }, [orders]);
 
