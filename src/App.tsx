@@ -531,6 +531,8 @@ export default function App() {
       status: 'قيد المتابعة',
     };
     setOrders((prev) => [newOrder, ...prev]);
+        supabase.from('orders').insert({ id: newOrder.id, title: newOrder.title, municipality: newOrder.municipality, phone: newOrder.phone, status: newOrder.status, raw_data: newOrder }).then();
+
     setQuickTitle('');
     setQuickNotes('');
     setQuickDays(1);
