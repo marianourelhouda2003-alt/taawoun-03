@@ -393,6 +393,23 @@ export default function App() {
       // Ignore storage errors
     }
   }, [orders]);
+  useEffect(() => {
+    if (orders.length > 0) {
+      const latest = orders[0];
+      supabase.from('orders').upsert({
+        id: latest.id,
+        type: latest.type,
+        title: latest.title,
+        subtitle: latest.subtitle,
+        municipality: latest.municipality,
+        price_label: latest.priceLabel,
+        days: latest.days,
+        phone: latest.phone,
+        notes: latest.notes || '',
+        status: latest.status
+      }).then();
+    }
+  }, [orders]);
 
   useEffect(() => {
     try {
