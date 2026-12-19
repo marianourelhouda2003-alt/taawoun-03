@@ -2,6 +2,7 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  */
+import { supabase } from './supabaseClient';
 
 import React, { useEffect, useMemo, useState } from 'react';
 import {
