@@ -1,6 +1,7 @@
 {
   "name": "تعاون - كراء العتاد والحرفيين بالأغواط",
   "short_name": "تعاون",
+  "description": "منصة كراء عتاد البناء والتنقيب والتواصل مع الحرفيين في ولاية الأغواط",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
@@ -8,10 +9,10 @@
   "orientation": "portrait",
   "icons": [
     {
-      "src": "/icon-512.png",
+      "src": "https://placehold.co",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }
