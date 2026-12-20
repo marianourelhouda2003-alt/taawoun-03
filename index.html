@@ -21,6 +21,14 @@
   <body class="bg-[#F6F6F4] text-[#1C1B18] antialiased selection:bg-[#D98A2B]/20 selection:text-[#8F5310]">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+        <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js');
+        });
+      }
+    </script>
+
   </body>
 </html>
 
